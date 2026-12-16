@@ -1,0 +1,32 @@
+# ==========================================================
+# LibraryPlus - OOAD/OOD Repository (.gitignore)
+# ==========================================================
+
+# Temporary MS Office lock files
+~$*.docx
+~$*.xlsx
+~$*.pptx
+*.tmp
+
+# Draw.io backup / temp files
+*.drawio.bkp
+*.drawio.dtmp
+.$*.drawio.bkp
+
+# OS & Editor metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+
+# Environment secrets & local SQLite runtime data
+.env
+.env.local
+*.sqlite
+*.sqlite-journal
+*.log
+
+# PHP / Node vendor caches (if added locally)
+/vendor/
+/node_modules/
