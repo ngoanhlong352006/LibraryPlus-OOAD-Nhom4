@@ -1,0 +1,310 @@
+<mxfile host="app.diagrams.net" agent="LibraryPlus-OOAD-Nhom4" version="24.7.17" pages="2">
+  <diagram id="cls_overview" name="01_Design_Class_Architecture">
+    <mxGraphModel dx="1420" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1640" pageHeight="990" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c_0_2" value="BIỂU ĐỒ LỚP THIẾT KẾ CHI TIẾT (DESIGN CLASS DIAGRAM - KIẾN TRÚC PHÂN TẦNG OOD)" style="text;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="20" y="8" width="1600" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="n_0_c_auth_ctrl" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;Controller&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;AuthController&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;- authService: AuthService&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;+ login(id: string, pw: string, ip: string): array&lt;br/&gt;+ register(dto: RegisterDto): array&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="35" y="55" width="345" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="n_0_c_cat_ctrl" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;Controller&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;CatalogController&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;- catalogService: CatalogService&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;+ index(q: string, catId: ?int, page: int): array&lt;br/&gt;+ storeBook(dto: BookDto, copies: int): array&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="430" y="55" width="350" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="n_0_c_cir_ctrl" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;Controller&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;CirculationController&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;- circulationService: CirculationService&lt;br/&gt;- reservationService: ReservationService&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;+ createLoan(readerId: int, barcode: string): array&lt;br/&gt;+ returnBook(loanId: int, cond: string): array&lt;br/&gt;+ renewOnline(loanId: int, readerId: int): array&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="830" y="55" width="365" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="n_0_c_pay_ctrl" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;Controller&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;PaymentController&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;- paymentService: PaymentService&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;+ initiateVietQr(readerId: int, amt: float): array&lt;br/&gt;+ pollPaymentStatus(orderCode: string): array&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1245" y="55" width="355" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="n_0_c_auth_svc" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;Service&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;AuthService&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;- readerRepo: IReaderRepository&lt;br/&gt;- staffRepo: IStaffRepository&lt;br/&gt;- logRepo: IActivityLogRepository&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;+ authenticate(id: string, pw: string, ip: string): BaseAccount&lt;br/&gt;+ registerReader(dto: RegisterDto): Reader&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="35" y="245" width="345" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="n_0_c_cat_svc" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;Service&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;CatalogService &amp;amp; AiChatbotService&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;- bookRepo: IBookRepository&lt;br/&gt;- aiProvider: IAiAssistantProvider&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;+ searchBooks(q: string, cat: ?int, p: int): array&lt;br/&gt;+ createBookWithCopies(dto: BookDto, n: int): Book&lt;br/&gt;+ askLibraryAssistant(question: string): string&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="430" y="245" width="350" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="n_0_c_cir_svc" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;Service&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;CirculationService &amp;amp; ReservationService&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;- db: DatabaseConnection&lt;br/&gt;- bookRepo: IBookRepository&lt;br/&gt;- loanRepo: ILoanRepository&lt;br/&gt;- resRepo: IReservationRepository&lt;br/&gt;- fineStrategy: IFineCalculationStrategy&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;+ borrowAtCounter(rId: int, code: string, sId: int): Loan&lt;br/&gt;+ returnAtCounter(loanId: int, cond: string, sId: int): array&lt;br/&gt;+ createReservation(readerId: int, bookId: int): Reservation&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="830" y="245" width="365" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="n_0_c_pay_svc" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;Service&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;PaymentService&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;- db: DatabaseConnection&lt;br/&gt;- qrOrderRepo: IQrOrderRepository&lt;br/&gt;- fineRepo: IFineRepository&lt;br/&gt;- paymentGateway: IPaymentGateway&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;+ createQrOrder(rId: int, type: string, amt: float): array&lt;br/&gt;+ checkAndSettleOrder(orderCode: string): array&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1245" y="245" width="355" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="n_0_c_r_repo" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;IReaderRepository &amp;amp; IStaffRepository&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;+ findByIdentifier(codeOrEmail: string): ?Reader&lt;br/&gt;+ findById(id: int): ?Reader&lt;br/&gt;+ existsByEmail(email: string): bool&lt;br/&gt;+ findByEmail(email: string): ?StaffUser&lt;br/&gt;+ save(account: BaseAccount): int&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="35" y="475" width="345" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="n_0_c_b_repo" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;IBookRepository&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;+ findById(id: int): ?Book&lt;br/&gt;+ searchCatalog(q: string, cat: ?int, av: bool): array&lt;br/&gt;+ findCopyByBarcode(barcode: string): ?BookCopy&lt;br/&gt;+ findAvailableCopy(bookId: int): ?BookCopy&lt;br/&gt;+ syncStock(bookId: int): void&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="430" y="475" width="350" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="n_0_c_l_repo" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;ILoanRepository &amp;amp; IReservationRepository&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;+ findById(id: int): ?Loan&lt;br/&gt;+ countActiveByReader(readerId: int): int&lt;br/&gt;+ findNextWaitingFifo(bookId: int): ?Reservation&lt;br/&gt;+ getNextQueuePosition(bookId: int): int&lt;br/&gt;+ save(entity: object): int&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="830" y="475" width="365" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="n_0_c_f_repo" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;IFineRepository &amp;amp; IQrOrderRepository&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;+ sumUnpaidByReader(readerId: int): float&lt;br/&gt;+ findByOrderCode(code: string): ?QrPaymentOrder&lt;br/&gt;+ existsByBankTranId(tranId: string): bool&lt;br/&gt;+ save(fine: Fine): int&lt;br/&gt;+ saveTransaction(tx: FineTransaction): int&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1245" y="475" width="355" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="n_0_c_ent_acc" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;Entity&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;Reader (extends BaseAccount)&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;# id: int | # fullName: string | # email: string&lt;br/&gt;# passwordHash: string | # status: AccountStatus&lt;br/&gt;- memberCode: string&lt;br/&gt;- policy: MemberPolicy&lt;br/&gt;- cardExpiry: DateTimeImmutable&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;+ verifyPassword(rawPassword: string): bool&lt;br/&gt;+ changePassword(oldRaw: string, newRaw: string): void&lt;br/&gt;+ isCardExpired(refDate: DateTimeImmutable): bool&lt;br/&gt;+ canBorrow(loans: int, fine: float, d: DateTime): bool&lt;br/&gt;+ updateProfile(name: string, phone: ?string...): void&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="35" y="705" width="345" height="225" as="geometry" />
+        </mxCell>
+        <mxCell id="n_0_c_ent_book" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;Entity&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;Book &amp;amp; BookCopy (Composition *--)&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;- id: int | - isbn: string | - title: string&lt;br/&gt;- author: Author | - category: Category&lt;br/&gt;- shelf: ?Shelf | - copies: BookCopy[]&lt;br/&gt;- totalCopies: int | - availableCopies: int&lt;br/&gt;- copy.barcode: string | - copy.status: CopyStatus&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;+ addCopy(barcode: string, cond: string): BookCopy&lt;br/&gt;+ recalculateStock(): void&lt;br/&gt;+ hasAvailableCopy(): bool&lt;br/&gt;+ copy.markBorrowed() / markReserved(): void&lt;br/&gt;+ copy.markReturned(cond: string): void&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="430" y="705" width="350" height="225" as="geometry" />
+        </mxCell>
+        <mxCell id="n_0_c_ent_loan" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;Entity&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;Loan &amp;amp; Reservation&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;- id: int | - loanCode: string&lt;br/&gt;- readerId: int | - copyId: int | - bookId: int&lt;br/&gt;- borrowDate / dueDate / returnDate: DateTime&lt;br/&gt;- renewalCount: int | - status: LoanStatus&lt;br/&gt;- res.queuePosition: int | - res.expireAt: ?DateTime&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;+ getLateDays(refDate: DateTimeImmutable): int&lt;br/&gt;+ checkAndMarkOverdue(ref: DateTime, g: int): bool&lt;br/&gt;+ renew(extDays: int, maxRenewals: int): void&lt;br/&gt;+ completeReturn(retDate: DateTime, cond: string): void&lt;br/&gt;+ res.assignCopyHold(copyId: int, hrs: int): void&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="830" y="705" width="365" height="225" as="geometry" />
+        </mxCell>
+        <mxCell id="n_0_c_ent_fine" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;Entity&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;Fine &amp;amp; QrPaymentOrder&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;- id: int | - loanId: int | - readerId: int&lt;br/&gt;- amount / paidAmount / waivedAmount: float&lt;br/&gt;- status: FineStatus | - txs: FineTransaction[]&lt;br/&gt;- qr.orderCode: string | - qr.bankTranId: ?string&lt;br/&gt;- qr.expiresAt: DateTimeImmutable&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;+ getRemainingBalance(): float&lt;br/&gt;+ applyPayment(amt: float, m: string...): FineTx&lt;br/&gt;+ applyWaiver(amt: float, sId: int, r: string): FineTx&lt;br/&gt;+ qr.isExpired(now: DateTimeImmutable): bool&lt;br/&gt;+ qr.markPaid(tranId: string, at: DateTime): void&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1245" y="705" width="355" height="225" as="geometry" />
+        </mxCell>
+        <mxCell id="c_0_3" value="ủy quyền" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.6;startArrow=none;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="207" y="173" as="sourcePoint" />
+            <mxPoint x="207" y="245" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_0_4" value="ủy quyền" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.6;startArrow=none;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="605" y="173" as="sourcePoint" />
+            <mxPoint x="605" y="245" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_0_5" value="ủy quyền" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.6;startArrow=none;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1012" y="187" as="sourcePoint" />
+            <mxPoint x="1012" y="245" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_0_6" value="ủy quyền" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=1.6;startArrow=none;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1422" y="173" as="sourcePoint" />
+            <mxPoint x="1422" y="245" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_0_7" value="&lt;&lt;uses&gt;&gt; (DIP)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=1.6;dashed=1;startArrow=none;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="207" y="390" as="sourcePoint" />
+            <mxPoint x="207" y="475" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_0_8" value="&lt;&lt;uses&gt;&gt; (DIP)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=1.6;dashed=1;startArrow=none;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="605" y="390" as="sourcePoint" />
+            <mxPoint x="605" y="475" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_0_9" value="&lt;&lt;uses&gt;&gt; (DIP)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=1.6;dashed=1;startArrow=none;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1012" y="410" as="sourcePoint" />
+            <mxPoint x="1012" y="475" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_0_10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=1.6;dashed=1;startArrow=none;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="830" y="340" as="sourcePoint" />
+            <mxPoint x="700" y="475" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="805" y="340" />
+              <mxPoint x="805" y="442" />
+              <mxPoint x="700" y="442" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_0_11" value="&lt;&lt;uses&gt;&gt; (DIP)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=1.6;dashed=1;startArrow=none;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1422" y="395" as="sourcePoint" />
+            <mxPoint x="1422" y="475" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_0_12" value="khởi tạo / lưu" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.6;dashed=1;startArrow=none;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="207" y="625" as="sourcePoint" />
+            <mxPoint x="207" y="705" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_0_13" value="khởi tạo / lưu" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.6;dashed=1;startArrow=none;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="605" y="625" as="sourcePoint" />
+            <mxPoint x="605" y="705" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_0_14" value="khởi tạo / lưu" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.6;dashed=1;startArrow=none;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1012" y="625" as="sourcePoint" />
+            <mxPoint x="1012" y="705" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_0_15" value="khởi tạo / lưu" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.6;dashed=1;startArrow=none;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1422" y="625" as="sourcePoint" />
+            <mxPoint x="1422" y="705" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_0_16" value="Reader 1 --&gt; 0..* Loan / Reservation" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.6;startArrow=none;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="207" y="930" as="sourcePoint" />
+            <mxPoint x="950" y="930" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="207" y="965" />
+              <mxPoint x="950" y="965" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_0_17" value="1..* &lt;-- 0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.6;startArrow=none;endArrow=none;labelBackgroundColor=#ffffff;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="780" y="820" as="sourcePoint" />
+            <mxPoint x="830" y="820" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_0_18" value="1 --&gt; 0..1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.6;startArrow=none;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1195" y="820" as="sourcePoint" />
+            <mxPoint x="1245" y="820" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="cls_patterns" name="02_OOP_And_Design_Patterns">
+    <mxGraphModel dx="1420" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1630" pageHeight="880" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c_1_2" value="BIỂU ĐỒ LỚP CHI TIẾT: KẾ THỪA, HỢP THÀNH (*--), KẾT TẬP (o--) &amp; DESIGN PATTERNS" style="text;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="20" y="8" width="1590" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="n_1_p_base" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;abstract&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;&lt;i&gt;BaseAccount&lt;/i&gt;&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;# id: int | # fullName: string&lt;br/&gt;# email: string | # passwordHash: string&lt;br/&gt;# status: AccountStatus&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;+ verifyPassword(raw: string): bool&lt;br/&gt;+ changePassword(old: string, new: string): void&lt;br/&gt;+ {abstract} getRoleName(): string&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="220" y="55" width="325" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="n_1_p_reader" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;Entity&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;Reader&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;- memberCode: string&lt;br/&gt;- policy: MemberPolicy&lt;br/&gt;- cardExpiry: DateTimeImmutable&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;+ canBorrow(loans: int, fine: float): bool&lt;br/&gt;+ isCardExpired(ref: DateTime): bool&lt;br/&gt;+ getRoleName(): string&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="35" y="280" width="315" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="n_1_p_staff" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;Entity&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;StaffUser&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;- role: StaffRole&lt;br/&gt;- shiftName: string&lt;br/&gt;- lastLoginAt: ?DateTimeImmutable&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;+ isAdmin(): bool&lt;br/&gt;+ getRoleName(): string&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="390" y="280" width="295" height="138" as="geometry" />
+        </mxCell>
+        <mxCell id="n_1_p_policy" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;Entity&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;MemberPolicy&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;- policyCode: string&lt;br/&gt;- maxBooks / maxDays / maxRenewals: int&lt;br/&gt;- finePerDay: float&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;+ calculateDueDate(d: DateTime): DateTime&lt;br/&gt;+ allowsRenewal(cur: int): bool&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="35" y="500" width="315" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="n_1_p_shelf" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;Entity&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;Shelf&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;- shelfCode: string&lt;br/&gt;- floorArea: string&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;+ getLocationLabel(): string&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="440" y="500" width="285" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="n_1_p_book" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;Entity&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;Book&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;- isbn: string | - title: string&lt;br/&gt;- copies: BookCopy[]&lt;br/&gt;- totalCopies / availableCopies: int&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;+ addCopy(barcode: string): BookCopy&lt;br/&gt;+ recalculateStock(): void&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="440" y="690" width="300" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="n_1_p_copy" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;Entity&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;BookCopy&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;- barcode: string&lt;br/&gt;- conditionText: string&lt;br/&gt;- status: CopyStatus&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;+ markBorrowed() / markReserved(): void&lt;br/&gt;+ markReturned(cond: string): void&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="35" y="700" width="280" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="n_1_p_strat" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt; (Strategy Pattern)&lt;/i&gt;&lt;br/&gt;&lt;b&gt;IFineCalculationStrategy&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;+ calculateFine(lateDays: int, policy: MemberPolicy, cond: string): float&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="880" y="55" width="460" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="n_1_p_st1" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;Strategy&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;StandardOverdueFineStrategy&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;- graceDays: int = 0&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;+ calculateFine(...): float&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="740" y="240" width="265" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="n_1_p_st2" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;Strategy&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;LecturerGraceFineStrategy&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;- lecturerGraceDays: int = 3&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;+ calculateFine(...): float&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1025" y="240" width="265" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="n_1_p_st3" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;Strategy&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;DamagedOrLostFineStrategy&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;+ calculateFine(...): float&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="240" width="275" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="n_1_p_gw" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt; (Adapter Pattern)&lt;/i&gt;&lt;br/&gt;&lt;b&gt;IPaymentGateway&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;+ buildVietQrUrl(order: QrPaymentOrder): string&lt;br/&gt;+ verifyBankTransfer(code: string, amt: float): ?array&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="760" y="430" width="380" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="n_1_p_mb" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;Adapter&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;MbBankVietQrAdapter&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;- bankId: string = &amp;quot;MB&amp;quot; | - accountNo: string&lt;br/&gt;- apiToken: string&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;+ buildVietQrUrl(order: QrPaymentOrder): string&lt;br/&gt;+ verifyBankTransfer(code: string, amt: float): ?array&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="760" y="615" width="380" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="n_1_p_db" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;Singleton&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;DatabaseConnection&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;- {static} instance: ?DatabaseConnection&lt;br/&gt;- pdo: PDO&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;- __construct(dsn: string)&lt;br/&gt;+ {static} getInstance(): DatabaseConnection&lt;br/&gt;+ beginTransaction() / commit() / rollBack(): void&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1205" y="430" width="380" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="n_1_p_fac" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;Factory&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;CodeGeneratorFactory&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;font-family:Consolas,monospace;font-size:10px;&quot;&gt;+ {static} generateMemberCode(seq: int): string&lt;br/&gt;+ {static} generateCopyBarcode(yr: int, s: int): string&lt;br/&gt;+ {static} generateLoanCode(yr: int, s: int): string&lt;br/&gt;+ {static} generateQrOrderCode(): string&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1205" y="625" width="380" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="c_1_3" value="extends" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=1.6;startArrow=none;endArrow=block;endFill=0;endSize=12;labelBackgroundColor=#ffffff;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="192" y="280" as="sourcePoint" />
+            <mxPoint x="340" y="210" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="192" y="242" />
+              <mxPoint x="340" y="242" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_1_4" value="extends" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=1.6;startArrow=none;endArrow=block;endFill=0;endSize=12;labelBackgroundColor=#ffffff;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="537" y="280" as="sourcePoint" />
+            <mxPoint x="430" y="210" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="537" y="242" />
+              <mxPoint x="430" y="242" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_1_5" value="Aggregation (o--)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.6;startArrow=diamondThin;startFill=0;startSize=14;endArrow=none;labelBackgroundColor=#ffffff;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="192" y="500" as="sourcePoint" />
+            <mxPoint x="192" y="430" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_1_6" value="1" style="text;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=10;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="187" y="479" width="36" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="c_1_7" value="0..*" style="text;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=10;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="194" y="434" width="36" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="c_1_8" value="Aggregation (o--)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.6;startArrow=diamondThin;startFill=0;startSize=14;endArrow=none;labelBackgroundColor=#ffffff;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="582" y="620" as="sourcePoint" />
+            <mxPoint x="582" y="690" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_1_9" value="0..1" style="text;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=10;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="587" y="623" width="36" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="c_1_10" value="0..*" style="text;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=10;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="585" y="668" width="36" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="c_1_11" value="Composition (*--)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=1.6;startArrow=diamondThin;startFill=1;startSize=14;endArrow=none;labelBackgroundColor=#ffffff;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="440" y="772" as="sourcePoint" />
+            <mxPoint x="315" y="772" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_1_12" value="1" style="text;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=10;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="406" y="778" width="36" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="c_1_13" value="1..*" style="text;html=1;align=center;verticalAlign=middle;fontStyle=1;fontSize=10;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="316" y="778" width="36" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="c_1_14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=1.6;dashed=1;startArrow=none;endArrow=block;endFill=0;endSize=12;labelBackgroundColor=#ffffff;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="872" y="240" as="sourcePoint" />
+            <mxPoint x="1030" y="160" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="872" y="198" />
+              <mxPoint x="1030" y="198" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_1_15" value="implements" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=1.6;dashed=1;startArrow=none;endArrow=block;endFill=0;endSize=12;labelBackgroundColor=#ffffff;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1157" y="240" as="sourcePoint" />
+            <mxPoint x="1157" y="160" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_1_16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=1.6;dashed=1;startArrow=none;endArrow=block;endFill=0;endSize=12;labelBackgroundColor=#ffffff;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1447" y="240" as="sourcePoint" />
+            <mxPoint x="1220" y="160" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1447" y="198" />
+              <mxPoint x="1220" y="198" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_1_17" value="implements" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=1.6;dashed=1;startArrow=none;endArrow=block;endFill=0;endSize=12;labelBackgroundColor=#ffffff;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="950" y="615" as="sourcePoint" />
+            <mxPoint x="950" y="548" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
